@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Auto Pabón | Taller Mecánico</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:Arial, Helvetica, sans-serif;
+    background:#f1f1f1;
+    color:#222;
+}
+
+/* ===== MENU ===== */
+
+header{
+    position:fixed;
+    width:100%;
+    top:0;
+    left:0;
+    background:#111;
+    z-index:1000;
+    border-bottom:3px solid #e50914;
+}
+
+nav{
+    max-width:1200px;
+    margin:auto;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.logo{
+    font-size:27px;
+    font-weight:bold;
+    color:white;
+}
+
+.logo span{
+    color:#e50914;
+}
+
+nav ul{
+    display:flex;
+    gap:25px;
+    list-style:none;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    font-weight:bold;
+}
+
+nav a:hover{
+    color:#e50914;
+}
+
+/* ===== INICIO ===== */
+
+#inicio{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    background:
+    linear-gradient(90deg,
+    rgba(0,0,0,.9),
+    rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=80")
+    center/cover;
+    color:white;
+}
+
+.inicio-contenido{
+    max-width:1100px;
+    width:100%;
+    margin:auto;
+    padding:30px;
+}
+
+.inicio h1{
+    font-size:65px;
+    text-transform:uppercase;
+}
+
+.inicio h1 span{
+    color:#e50914;
+}
+
+.inicio h2{
+    margin:15px 0;
+    font-size:30px;
+}
+
+.inicio p{
+    max-width:600px;
+    line-height:1.7;
+    font-size:18px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:25px;
+    padding:14px 25px;
+    background:#e50914;
+    color:white;
+    text-decoration:none;
+    border-radius:5px;
+    font-weight:bold;
+    border:none;
+    cursor:pointer;
+}
+
+.btn:hover{
+    background:#b70710;
+}
+
+/* ===== SECCIONES ===== */
+
+section{
+    padding:90px 20px;
+}
+
+.contenedor{
+    max-width:1100px;
+    margin:auto;
+}
+
+.titulo{
+    text-align:center;
+    margin-bottom:45px;
+    font-size:38px;
+}
+
+.titulo span{
+    color:#e50914;
+}
+
+/* ===== NOSOTROS ===== */
+
+#nosotros{
+    background:white;
+}
+
+.nosotros{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+    align-items:center;
+}
+
+.nosotros img{
+    width:100%;
+    border-radius:10px;
+}
+
+.nosotros p{
+    line-height:1.8;
+    margin-bottom:15px;
+}
+
+/* ===== SERVICIOS ===== */
+
+#servicios{
+    background:#e8e8e8;
+}
+
+.servicios{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.servicio{
+    background:white;
+    padding:30px;
+    text-align:center;
+    border-radius:10px;
+    border-bottom:5px solid #e50914;
+    box-shadow:0 4px 10px rgba(0,0,0,.15);
+    transition:.3s;
+}
+
+.servicio:hover{
+    transform:translateY(-8px);
+}
+
+.icono{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.servicio h3{
+    margin-bottom:12px;
+}
+
+.servicio p{
+    color:#555;
+    line-height:1.6;
+}
+
+/* ===== PROMOCIONES ===== */
+
+#promociones{
+    background:#111;
+    color:white;
+}
+
+.promociones{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.promo{
+    padding:35px;
+    border:2px solid #e50914;
+    text-align:center;
+    border-radius:10px;
+}
+
+.promo h3{
+    color:#e50914;
+    font-size:25px;
+}
+
+.promo .precio{
+    font-size:35px;
+    margin:20px 0;
+    font-weight:bold;
+}
+
+.promo p{
+    line-height:1.7;
+}
+
+/* ===== PRECIOS ===== */
+
+#precios{
+    background:white;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#e50914;
+    color:white;
+    padding:18px;
+}
+
+td{
+    padding:16px;
+    border-bottom:1px solid #ddd;
+}
+
+tr:hover{
+    background:#eee;
+}
+
+/* ===== CITAS ===== */
+
+#citas{
+    background:#ddd;
+}
+
+.cita{
+    max-width:700px;
+    margin:auto;
+    background:white;
+    padding:35px;
+    border-radius:10px;
+    box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.cita input,
+.cita select,
+.cita textarea{
+    width:100%;
+    padding:14px;
+    margin-bottom:15px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.cita textarea{
+    height:120px;
+}
+
+/* ===== HORARIOS ===== */
+
+#horarios{
+    background:white;
+}
+
+.horarios{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:30px;
+}
+
+.horario{
+    padding:30px;
+    background:#f3f3f3;
+    border-left:5px solid #e50914;
+}
+
+.horario h3{
+    margin-bottom:20px;
+}
+
+.horario p{
+    padding:10px 0;
+    border-bottom:1px solid #ccc;
+}
+
+/* ===== GALERIA ===== */
+
+#galeria{
+    background:#e8e8e8;
+}
+
+.galeria{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+}
+
+.galeria img{
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    border-radius:8px;
+    transition:.3s;
+}
+
+.galeria img:hover{
+    transform:scale(1.04);
+}
+
+/* ===== CONTACTO ===== */
+
+#contacto{
+    background:#111;
+    color:white;
+}
+
+.contacto{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+}
+
+.contacto-info{
+    padding:20px;
+}
+
+.contacto-info h3{
+    color:#e50914;
+    margin-bottom:20px;
+}
+
+.contacto-info p{
+    margin:20px 0;
+    line-height:1.6;
+}
+
+.mapa{
+    background:#333;
+    min-height:300px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:10px;
+    font-size:20px;
+}
+
+/* ===== FOOTER ===== */
+
+footer{
+    background:#050505;
+    color:white;
+    text-align:center;
+    padding:30px;
+}
+
+footer span{
+    color:#e50914;
+}
+
+/* ===== WHATSAPP ===== */
+
+.whatsapp{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    background:#25d366;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:30px;
+    text-decoration:none;
+    z-index:999;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media(max-width:800px){
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    nav ul{
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:12px;
+    }
+
+    .inicio h1{
+        font-size:42px;
+    }
+
+    .inicio h2{
+        font-size:23px;
+    }
+
+    .nosotros,
+    .contacto,
+    .horarios{
+        grid-template-columns:1fr;
+    }
+
+    .servicios,
+    .promociones{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .galeria{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:550px){
+
+    .servicios,
+    .promociones,
+    .galeria{
+        grid-template-columns:1fr;
+    }
+
+    .inicio h1{
+        font-size:35px;
+    }
+
+    section{
+        padding:70px 15px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= MENU ================= -->
+
+<header>
+
+<nav>
+
+<div class="logo">
+AUTO <span>PABÓN</span>
+</div>
+
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#nosotros">Nosotros</a></li>
+<li><a href="#servicios">Servicios</a></li>
+<li><a href="#promociones">Promociones</a></li>
+<li><a href="#precios">Precios</a></li>
+<li><a href="#citas">Citas</a></li>
+<li><a href="#horarios">Horarios</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+
+</nav>
+
+</header>
+
+
+<!-- ================= INICIO ================= -->
+
+<section id="inicio">
+
+<div class="inicio-contenido">
+
+<h1>
+TALLER <span>AUTO PABÓN</span>
+</h1>
+
+<h2>
+Tu vehículo en buenas manos
+</h2>
+
+<p>
+Servicio de mecánica y mantenimiento automotriz
+en Tocaima, Cundinamarca. Trabajamos para ofrecer
+un servicio confiable y de calidad para nuestros clientes.
+</p>
+
+<a href="#citas" class="btn">
+AGENDAR CITA
+</a>
+
+<a href="#servicios" class="btn">
+VER SERVICIOS
+</a>
+
+</div>
+
+</section>
+
+
+<!-- ================= NOSOTROS ================= -->
+
+<section id="nosotros">
+
+<div class="contenedor">
+
+<h2 class="titulo">
+SOBRE <span>NOSOTROS</span>
+</h2>
+
+<div class="nosotros">
+
+<img src="https://images.unsplash.com/photo-1632823469850-1f6b2c4c6c5c?auto=format&fit=crop&w=900&q=80">
+
+<div>
+
+<p>
+<strong>Taller Auto Pabón</strong> es una microempresa
+de mecánica ubicada en Tocaima, Cundinamarca.
+</p>
+
+<p>
+Nos dedicamos al mantenimiento, revisión y reparación
+de vehículos, buscando brindar atención de calidad
+a nuestros clientes.
+</p>
+
+<p>
+Con nuestra plataforma web queremos facilitar el acceso
+a nuestros servicios y mejorar la comunicación entre
+el taller y sus clientes.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= SERVICIOS ================= -->
+
+<section id="servicios">
+
+<div class="contenedor">
+
+<h2 class="titulo">
+NUESTROS <span>SERVICIOS</span>
+</h2>
+
+<div class="servicios">
+
+<div class="servicio">
+
+<div class="icono">🔧</div>
+
+<h3>Mecánica General</h3>
+
+<p>
+Reparación y revisión de diferentes sistemas
+del vehículo.
+</p>
+
+</div>
+
+<div class="servicio">
+
+<div class="icono">🛢️</div>
+
+<h3>Cambio de Aceite</h3>
+
+<p>
+Cambio de aceite y revisión de niveles
+del motor.
+</p>
+
+</div>
+
+<div class="servicio">
+
+<div class="icono">🚗</div>
+
+<h3>Revisión General</h3>
+
+<p>
+Inspección de los principales componentes
+del vehículo.
+</p>
+
+</div>
+
+<div class="servicio">
+
+<div class="icono">⚙️</div>
+
+<h3>Frenos</h3>
+
+<p>
+Revisión y mantenimiento del sistema
+de frenos.
+</p>
+
+</div>
+
+<div class="servicio">
+
+<div class="icono">🔋</div>
+
+<h3>Batería</h3>
+
+<p>
+Revisión del estado y funcionamiento
+de la batería.
+</p>
+
+</div>
+
+<div class="servicio">
+
+<div class="icono">🛞</div>
+
+<h3>Suspensión</h3>
+
+<p>
+Revisión de amortiguadores y componentes
+de suspensión.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= PROMOCIONES ================= -->
+
+<section id="promociones">
+
+<div class="contenedor">
+
+<h2 class="titulo">
+PROMOCIONES <span>DEL TALLER</span>
+</h2>
+
+<div class="promociones">
+
+<div class="promo">
+
+<h3>PLAN BÁSICO</h3>
+
+<div class="precio">$100.000</div>
+
+<p>
+Cambio de aceite<br>
+Revisión de niveles<br>
+Inspección general
+</p>
+
+<a href="#citas" class="btn">
+QUIERO ESTE
+</a>
+
+</div>
+
+
+<div class="promo">
+
+<h3>PLAN COMPLETO</h3>
+
+<div class="precio">$180.000</div>
+
+<p>
+Cambio de aceite<br>
+Revisión de frenos<br>
+Revisión de suspensión<br>
+Diagnóstico general
+</p>
+
+<a href="#citas" class="btn">
+QUIERO ESTE
+</a>
+
+</div>
+
+
+<div class="promo">
+
+<h3>PLAN PREMIUM</h3>
+
+<div class="precio">$250.000</div>
+
+<p>
+Mantenimiento completo<br>
+Diagnóstico<br>
+Frenos<br>
+Suspensión<br>
+Revisión general
+</p>
+
+<a href="#citas" class="btn">
+QUIERO ESTE
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= PRECIOS ================= -->
+
+<section id="precios">
+
+<div class="contenedor">
+
+<h2 class="titulo">
+LISTA DE <span>PRECIOS</span>
+</h2>
+
+<table>
+
+<tr>
+<th>SERVICIO</th>
+<th>PRECIO</th>
+</tr>
+
+<tr>
+<td>Cambio de aceite</td>
+<td>$80.000</td>
+</tr>
+
+<tr>
+<td>Revisión de frenos</td>
+<td>$50.000</td>
+</tr>
+
+<tr>
+<td>Diagnóstico general</td>
+<td>$60.000</td>
+</tr>
+
+<tr>
+<td>Revisión de suspensión</td>
+<td>$50.000</td>
+</tr>
+
+<tr>
+<td>Mantenimiento preventivo</td>
+<td>$120.000</td>
+</tr>
+
+<tr>
+<td>Revisión general</td>
+<td>$70.000</td>
+</tr>
+
+</table>
+
+<p style="margin-top:20px;text-align:center;">
+* Precios de referencia. El valor final depende del vehículo
+y del trabajo requerido.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- ================= CITAS ================= -->
+
+<section id="citas">
+
+<div class="contenedor">
+
+<h2 class="titulo">
+AGENDA TU <span>CITA</span>
+</h2>
+
+<div class="cita">
+
+<form id="formCita">
+
+<input
+type="text"
+id="nombre"
+placeholder="Nombre completo"
+required>
+
+<input
+type="tel"
+id="telefono"
+placeholder="Número de teléfono"
+required>
+
+<select id="servicio" required>
+
+<option value="">
+Selecciona un servicio
+</option>
+
+<option>Cambio de aceite</option>
+<option>Revisión de frenos</option>
+<option>Diagnóstico general</option>
+<option>Suspensión</option>
+<option>Mantenimiento preventivo</option>
+<option>Revisión general</option>
+
+</select>
+
+<input
+type="date"
+id="fecha"
+required>
+
+<textarea
+id="mensaje"
+placeholder="Escribe alguna observación...">
+</textarea>
+
+<button class="btn" type="submit">
+SOLICITAR CITA
+</button>
+
+</form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= HORARIOS ================= -->
+
+<section id="horarios">
+
+<div class="contenedor">
+
+<h2 class="titulo">
+HORARIOS DE <span>ATENCIÓN</span>
+</h2>
+
+<div class="horarios">
+
+<div class="horario">
+
+<h3>HORARIO DEL TALLER</h3>
+
+<p>Lunes: 8:00 AM - 6:00 PM</p>
+<p>Martes: 8:00 AM - 6:00 PM</p>
+<p>Miércoles: 8:00 AM - 6:00 PM</p>
+<p>Jueves: 8:00 AM - 6:00 PM</p>
+<p>Viernes: 8:00 AM - 6:00 PM</p>
+<p>Sábado: 8:00 AM - 2:00 PM</p>
+<p>Domingo: Cerrado</p>
+
+</div>
+
+
+<div class="horario">
+
+<h3>¿POR QUÉ ELEGIRNOS?</h3>
+
+<p>✔ Atención personalizada</p>
+
+<p>✔ Precios competitivos</p>
+
+<p>✔ Servicio de mantenimiento</p>
+
+<p>✔ Fácil solicitud de citas</p>
+
+<p>✔ Información disponible en línea</p>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= GALERIA ================= -->
+
+<section id="galeria">
+
+<div class="contenedor">
+
+<h2 class="titulo">
+GALERÍA DEL <span>TALLER</span>
+</h2>
+
+<div class="galeria">
+
+<img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=800&q=80">
+
+<img src="https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&w=800&q=80">
+
+<img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=80">
+
+<img src="https://images.unsplash.com/photo-1597007066704-67bf2068d5b2?auto=format&fit=crop&w=800&q=80">
+
+<img src="https://images.unsplash.com/photo-1615906655593-ad0386982a0f?auto=format&fit=crop&w=800&q=80">
+
+<img src="https://images.unsplash.com/photo-1632823469850-1f6b2c4c6c5c?auto=format&fit=crop&w=800&q=80">
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= CONTACTO ================= -->
+
+<section id="contacto">
+
+<div class="contenedor">
+
+<h2 class="titulo">
+<span>CONTACTA</span> CON NOSOTROS
+</h2>
+
+<div class="contacto">
+
+<div class="contacto-info">
+
+<h3>TALLER AUTO PABÓN</h3>
+
+<p>
+📍 Tocaima, Cundinamarca
+</p>
+
+<p>
+📞 300 000 0000
+</p>
+
+<p>
+📧 autopabon@gmail.com
+</p>
+
+<p>
+🔧 Mecánica y mantenimiento automotriz
+</p>
+
+<p>
+🕐 Lunes a viernes: 8:00 AM - 6:00 PM
+</p>
+
+</div>
+
+<div class="mapa">
+
+📍<br>
+Tocaima, Cundinamarca
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<p>
+© 2026 <span>Taller Auto Pabón</span>
+</p>
+
+<p>
+Tocaima - Cundinamarca - Colombia
+</p>
+
+</footer>
+
+
+<!-- ================= WHATSAPP ================= -->
+
+<a
+class="whatsapp"
+href="https://wa.me/573000000000"
+target="_blank">
+
+☎
+
+</a>
+
+
+<script>
+
+document.getElementById("formCita")
+.addEventListener("submit", function(e){
+
+e.preventDefault();
+
+let nombre =
+document.getElementById("nombre").value;
+
+let telefono =
+document.getElementById("telefono").value;
+
+let servicio =
+document.getElementById("servicio").value;
+
+let fecha =
+document.getElementById("fecha").value;
+
+let mensaje =
+document.getElementById("mensaje").value;
+
+let numero="573000000000";
+
+let texto =
+"Hola, soy "+nombre+
+". Quiero solicitar una cita en Taller Auto Pabón.%0A"+
+"Teléfono: "+telefono+"%0A"+
+"Servicio: "+servicio+"%0A"+
+"Fecha: "+fecha+"%0A"+
+"Mensaje: "+mensaje;
+
+window.open(
+"https://wa.me/"+numero+"?text="+texto,
+"_blank"
+);
+
+});
+
+</script>
+
+</body>
+</html>
+
